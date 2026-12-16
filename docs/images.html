@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images | TDA in the browser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lang.js"></script>
+</head>
+<body>
+<main>
+  <h1><span lang="en">2. Images</span><span lang="ja">2. 画像</span></h1>
+  <p class="lead" lang="en">A greyscale image is a function on a grid of pixels. Keep the pixels of value at most t and let t grow: dark regions appear as components, join each other, and enclose holes that are later filled in. This is the sublevel filtration. The diagram records the grey levels at which each component and each hole is born and dies.</p>
+  <p class="lead" lang="ja">グレースケール画像は，画素の格子の上の関数です．値が t 以下の画素だけを残し，t を大きくしていくと，暗い領域が連結成分として現れ，互いにつながり，穴を囲み，その穴もやがて埋まります．これが下位集合フィルトレーションです．連結成分と穴のそれぞれが発生・消滅した濃度を記録したものがパーシステンス図です．</p>
+
+  <div class="controls">
+    <label>
+      <span><span lang="en">Picture</span><span lang="ja">画像</span></span>
+      <select id="picture">
+        <option value="blobs" data-en="Dark blobs" data-ja="暗い斑点">Dark blobs</option>
+        <option value="rings" data-en="Rings" data-ja="輪">Rings</option>
+        <option value="cells" data-en="Cells" data-ja="細胞状の模様">Cells</option>
+        <option value="letters" data-en="Letters" data-ja="文字">Letters</option>
+        <option value="noise" data-en="Smooth noise" data-ja="滑らかなノイズ">Smooth noise</option>
+      </select>
+    </label>
+    <button id="resample" type="button"><span lang="en">New sample</span><span lang="ja">別の標本</span></button>
+    <label>
+      <span><span lang="en">Your own image (stays in the browser)</span><span lang="ja">手元の画像（ブラウザの外には送られません）</span></span>
+      <input id="file" type="file" accept="image/*">
+    </label>
+    <button id="invert" type="button"><span lang="en">Invert</span><span lang="ja">白黒反転</span></button>
+    <label>
+      <span><span lang="en">Neighbours of a pixel</span><span lang="ja">画素の隣接</span></span>
+      <select id="construction">
+        <option value="V" data-en="4 (V-construction)" data-ja="4 近傍（V-construction）">4 (V-construction)</option>
+        <option value="T" data-en="8 (T-construction)" data-ja="8 近傍（T-construction）">8 (T-construction)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="controls main">
+    <label class="wide">
+      <span class="caption"><span><span lang="en">Level t</span><span lang="ja">しきい値 t</span></span><output for="level"></output></span>
+      <input id="level" type="range" min="0" max="255" step="1" value="120">
+    </label>
+    <button id="play" type="button"><span lang="en">Play</span><span lang="ja">再生</span></button>
+    <label>
+      <span class="caption"><span><span lang="en">Minimum lifetime</span><span lang="ja">寿命の下限</span></span><output for="lifetime"></output></span>
+      <input id="lifetime" type="range" min="0" max="120" step="1" value="20">
+    </label>
+    <label class="check"><input id="marks" type="checkbox" checked><span lang="en">Mark the classes on the image</span><span lang="ja">クラスの位置を画像に示す</span></label>
+  </div>
+
+  <div class="panels">
+    <section class="panel">
+      <h2><span lang="en">Image and sublevel set</span><span lang="ja">画像と下位集合</span></h2>
+      <p class="hint" lang="en">Pixels of value at most t are tinted blue. With the brush you can draw on the image.</p>
+      <p class="hint" lang="ja">値が t 以下の画素を青く塗っています．ブラシを使うと画像に描き込めます．</p>
+      <div class="plot"><canvas id="image"></canvas></div>
+      <div class="controls">
+        <label>
+          <span><span lang="en">Brush</span><span lang="ja">ブラシ</span></span>
+          <select id="brush">
+            <option value="off" data-en="Off" data-ja="使わない">Off</option>
+            <option value="darken" data-en="Darken" data-ja="暗くする">Darken</option>
+            <option value="brighten" data-en="Brighten" data-ja="明るくする">Brighten</option>
+          </select>
+        </label>
+        <label>
+          <span class="caption"><span><span lang="en">Brush size</span><span lang="ja">ブラシの大きさ</span></span><output for="size"></output></span>
+          <input id="size" type="range" min="0.5" max="8" step="0.5" value="2.5">
+        </label>
+      </div>
+      <p class="readout" id="betti"></p>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Persistence diagram</span><span lang="ja">パーシステンス図</span></h2>
+      <p class="hint" lang="en">Point at a marker to see the component or the hole in the image. Faded markers live shorter than the minimum lifetime.</p>
+      <p class="hint" lang="ja">マーカーを指すと，その連結成分または穴が画像に表示されます．薄いマーカーは，寿命が下限より短いクラスです．</p>
+      <div class="plot"><canvas id="diagram"></canvas><div class="tip" hidden></div></div>
+      <p class="legend">
+        <span><svg viewBox="0 0 12 12"><circle class="h0" cx="6" cy="6" r="5"/></svg>H0 <span lang="en">(dark regions)</span><span lang="ja">（暗い領域）</span></span>
+        <span><svg viewBox="0 0 12 12"><path class="h1" d="M6 0.5 11.5 11H0.5Z"/></svg>H1 <span lang="en">(holes)</span><span lang="ja">（穴）</span></span>
+      </p>
+      <details class="values">
+        <summary><span lang="en">Longest-lived classes</span><span lang="ja">寿命の長いクラス</span></summary>
+        <table id="values"></table>
+      </details>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Number of classes at each level</span><span lang="ja">各しきい値でのクラスの数</span></h2>
+      <p class="hint" lang="en">Components and holes of the sublevel set, counting only classes that live at least the minimum lifetime.</p>
+      <p class="hint" lang="ja">下位集合の連結成分と穴の数です．寿命が下限以上のクラスだけを数えています．</p>
+      <div class="plot"><canvas id="curves"></canvas><div class="tip" hidden></div></div>
+      <p class="legend">
+        <span><svg viewBox="0 0 12 12"><rect class="h0" x="0" y="5" width="12" height="2"/></svg>β0 <span lang="en">(components)</span><span lang="ja">（連結成分）</span></span>
+        <span><svg viewBox="0 0 12 12"><rect class="h1" x="0" y="5" width="12" height="2"/></svg>β1 <span lang="en">(holes)</span><span lang="ja">（穴）</span></span>
+      </p>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2><span lang="en">Things to try</span><span lang="ja">試してみること</span></h2>
+    <ol lang="en">
+      <li>On the dark blobs, raise the minimum lifetime from zero. The marks left on the image settle at one per blob, well before the lifetime of the faintest blob is reached. Counting objects this way needs no single threshold t.</li>
+      <li>On the cells, point at the markers of H1. A hole dies at the brightness of its centre, and here the centre of a large cell is brighter, so larger cells die later.</li>
+      <li>Set the brush to darken and draw a closed curve on a bright area. A class of H1 appears when the curve closes. Then set the brush size to 0.5, draw a diagonal line across a hole and switch between 4 and 8 neighbours. With 8 neighbours the line is connected and cuts the hole in two. With 4 neighbours its pixels touch only at corners: the line is a row of separate components and the hole stays whole.</li>
+    </ol>
+    <ol lang="ja">
+      <li>暗い斑点の画像で，寿命の下限を 0 から上げてください．画像の上の印は，最も薄い斑点の寿命に達するずっと前に，斑点 1 個につき 1 個に落ち着きます．この数え方では，しきい値 t を一つに決める必要がありません．</li>
+      <li>細胞状の模様で，H1 のマーカーを指してください．穴は，その中心の明るさで消滅します．この画像では大きな細胞ほど中心が明るいので，大きな細胞ほど遅く消滅します．</li>
+      <li>ブラシを「暗くする」にして，明るい部分に閉じた曲線を描いてください．曲線が閉じたときに H1 のクラスが現れます．次に，ブラシの大きさを 0.5 にして穴を横切る斜めの線を描き，4 近傍と 8 近傍を切り替えてください．8 近傍では線がつながり，穴を二つに分けます．4 近傍では線の画素は角でしか接していないので，線はばらばらの連結成分になり，穴は一つのままです．</li>
+    </ol>
+
+    <h2><span lang="en">Key takeaways</span><span lang="ja">まとめ</span></h2>
+    <ul lang="en">
+      <li>For an image the filtration is by pixel value, and no distance is involved. H0 follows dark regions, and H1 follows holes surrounded by dark pixels.</li>
+      <li>The lifetime of a class is a difference of grey levels: it measures contrast. Size enters only when brightness is tied to size, as in the cells; the distance transform in the notebook does this for binary images.</li>
+      <li>Every class comes with a birth pixel and a death pixel, so a point of the diagram can be traced back to a place in the image.</li>
+    </ul>
+    <ul lang="ja">
+      <li>画像では画素の値でフィルトレーションを作り，距離は使いません．H0 は暗い領域を，H1 は暗い画素に囲まれた穴を追います．</li>
+      <li>クラスの寿命は濃度の差で，コントラストを測っています．大きさが反映されるのは，細胞状の模様のように明るさが大きさと結びついているときだけです．二値画像に対しては，ノートブックで扱う距離変換がこの役割を果たします．</li>
+      <li>どのクラスにも発生した画素と消滅した画素があるので，図の点から画像の中の場所をたどれます．</li>
+    </ul>
+    <p lang="en">In Python, <code>cripser.compute_ph(image, maxdim=1)</code> returns the same classes with their locations; pass <code>filtration="T"</code> for 8 neighbours.</p>
+    <p lang="ja">Python では <code>cripser.compute_ph(image, maxdim=1)</code> が同じクラスを位置とともに返します．8 近傍にするには <code>filtration="T"</code> を渡します．</p>
+  </section>
+</main>
+<script type="module" src="js/images.js"></script>
+</body>
+</html>

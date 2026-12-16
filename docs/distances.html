@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distances between diagrams | TDA in the browser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lang.js"></script>
+</head>
+<body>
+<main>
+  <h1><span lang="en">4. Distances between diagrams</span><span lang="ja">4. 図の間の距離</span></h1>
+  <p class="lead" lang="en">How much does a diagram change when the data change? Here a second cloud B is made from A by moving every point by at most δ, and optionally by adding a few points elsewhere. Two diagrams are compared by matching their points, where a point may also be matched to the diagonal.</p>
+  <p class="lead" lang="ja">データが変わると，図はどれだけ変わるでしょうか．ここでは，点群 A の各点を δ 以下だけ動かし，さらに必要なら別の場所に数点を加えて，点群 B を作ります．二つの図は点どうしを対応させて比べます．点は対角線に対応させてもかまいません．</p>
+
+  <div class="controls">
+    <label>
+      <span><span lang="en">Shape of A</span><span lang="ja">A の形</span></span>
+      <select id="shape">
+        <option value="circle" data-en="Circle" data-ja="円周">Circle</option>
+        <option value="two" data-en="Two circles" data-ja="二つの円周">Two circles</option>
+        <option value="eight" data-en="Figure eight" data-ja="8 の字">Figure eight</option>
+        <option value="clusters" data-en="Three clusters" data-ja="三つのクラスタ">Three clusters</option>
+        <option value="uniform" data-en="Uniform random" data-ja="一様乱数">Uniform random</option>
+      </select>
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Points</span><span lang="ja">点の数</span></span><output for="count"></output></span>
+      <input id="count" type="range" min="10" max="60" step="1" value="40">
+    </label>
+    <button id="resample" type="button"><span lang="en">New sample</span><span lang="ja">別の標本</span></button>
+    <label>
+      <span><span lang="en">Diagram</span><span lang="ja">図</span></span>
+      <select id="degree">
+        <option value="1" data-en="H1 (loops)" data-ja="H1（輪）">H1 (loops)</option>
+        <option value="0" data-en="H0 (components)" data-ja="H0（連結成分）">H0 (components)</option>
+      </select>
+    </label>
+    <label>
+      <span><span lang="en">Matching shown</span><span lang="ja">表示する対応</span></span>
+      <select id="kind">
+        <option value="bottleneck" data-en="Bottleneck" data-ja="ボトルネック">Bottleneck</option>
+        <option value="w1" data-en="1-Wasserstein" data-ja="1-Wasserstein">1-Wasserstein</option>
+        <option value="w2" data-en="2-Wasserstein" data-ja="2-Wasserstein">2-Wasserstein</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="controls main">
+    <label class="wide">
+      <span class="caption"><span><span lang="en">Largest displacement δ</span><span lang="ja">移動量の上限 δ</span></span><output for="delta"></output></span>
+      <input id="delta" type="range" min="0" max="0.1" step="0.002" value="0.03">
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Added points</span><span lang="ja">加える点の数</span></span><output for="outliers"></output></span>
+      <input id="outliers" type="range" min="0" max="5" step="1" value="0">
+    </label>
+  </div>
+
+  <div class="panels">
+    <section class="panel">
+      <h2><span lang="en">Two point clouds</span><span lang="ja">二つの点群</span></h2>
+      <p class="hint" lang="en">A is drawn with filled dots and B with rings. The first added point is at the centre of the square.</p>
+      <p class="hint" lang="ja">A は塗りつぶした点，B は輪で描いています．最初に加える点は正方形の中心に置かれます．</p>
+      <div class="plot"><canvas id="clouds"></canvas></div>
+      <p class="readout" id="hausdorff"></p>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Two diagrams and their matching</span><span lang="ja">二つの図とその対応</span></h2>
+      <p class="hint" lang="en">Filled markers belong to A, hollow ones to B. The thick line is the longest one; its length is the bottleneck distance.</p>
+      <p class="hint" lang="ja">塗りつぶしたマーカーが A，中抜きが B です．太い線は最も長い線で，その長さがボトルネック距離です．</p>
+      <div class="plot"><canvas id="diagram"></canvas><div class="tip" hidden></div></div>
+      <p class="readout" id="distances"></p>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Distance against displacement</span><span lang="ja">移動量に対する距離</span></h2>
+      <p class="hint" lang="en">The bottleneck distance for every δ on the slider, with the same directions of movement and the same added points.</p>
+      <p class="hint" lang="ja">スライダーの各 δ に対するボトルネック距離です．動かす向きと加える点は同じものを使っています．</p>
+      <div class="plot"><canvas id="chart"></canvas><div class="tip" hidden></div></div>
+      <p class="legend">
+        <span><svg viewBox="0 0 12 12"><rect id="key" class="h1" x="0" y="5" width="12" height="2"/></svg><span lang="en">bottleneck distance</span><span lang="ja">ボトルネック距離</span></span>
+        <span><svg viewBox="0 0 12 12"><path d="M0 6h4M8 6h4" stroke="currentColor" stroke-width="2"/></svg><span lang="en">2 × Hausdorff distance (upper bound)</span><span lang="ja">Hausdorff 距離の 2 倍（上界）</span></span>
+      </p>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2><span lang="en">Things to try</span><span lang="ja">試してみること</span></h2>
+    <ol lang="en">
+      <li>Move δ up from zero. The matched markers drift apart, and the bottleneck distance stays below twice the Hausdorff distance between the clouds. This is the stability theorem.</li>
+      <li>Set δ to zero and add one point. It lands inside the circle, the loop is filled in much earlier, and the bottleneck distance jumps. The bound still holds, because the Hausdorff distance has jumped as well.</li>
+      <li>Switch the diagram to H0. Every class is born at 0, so the markers lie on the vertical axis and each one moves a little. The bottleneck distance is the largest of these moves. The 1-Wasserstein distance adds them all up, and is several times larger.</li>
+    </ol>
+    <ol lang="ja">
+      <li>δ を 0 から大きくしてください．対応するマーカーは少しずつ離れていきますが，ボトルネック距離は点群の間の Hausdorff 距離の 2 倍を超えません．これが安定性定理です．</li>
+      <li>δ を 0 にして，点を 1 個加えてください．その点は円周の内側に入り，輪はずっと早く埋まり，ボトルネック距離は跳ね上がります．それでも上界は成り立っています．Hausdorff 距離も同時に跳ね上がるからです．</li>
+      <li>図を H0 に切り替えてください．どのクラスも 0 で発生するので，マーカーは縦軸の上に並び，それぞれが少しずつ動きます．ボトルネック距離は，その中で最大の移動量です．1-Wasserstein 距離はすべての移動量を足し合わせるので，その何倍も大きくなります．</li>
+    </ol>
+
+    <h2><span lang="en">Key takeaways</span><span lang="ja">まとめ</span></h2>
+    <ul lang="en">
+      <li>For Vietoris–Rips diagrams, the bottleneck distance is at most twice the Hausdorff distance between the point clouds. Moving every point a little moves the diagram a little.</li>
+      <li>The theorem gives no protection against outliers: a single point far from the others makes the Hausdorff distance large.</li>
+      <li>The bottleneck distance sees only the largest displacement. Wasserstein distances also count the many small ones, so they tend to grow with the number of points.</li>
+    </ul>
+    <ul lang="ja">
+      <li>Vietoris–Rips の図では，ボトルネック距離は点群の間の Hausdorff 距離の 2 倍以下です．すべての点を少し動かしても，図は少ししか動きません．</li>
+      <li>この定理は外れ値に対しては何も保証しません．他から離れた点が 1 個あるだけで，Hausdorff 距離は大きくなります．</li>
+      <li>ボトルネック距離は最大の移動量だけを見ます．Wasserstein 距離は多数の小さな移動も数えるので，点の数が増えると大きくなる傾向があります．</li>
+    </ul>
+    <p lang="en">In Python: <code>gudhi.bottleneck_distance(a, b)</code> and <code>gudhi.wasserstein.wasserstein_distance(a, b, order=1, internal_p=np.inf)</code>. All distances on this page use the maximum norm in the plane of the diagram.</p>
+    <p lang="ja">Python では <code>gudhi.bottleneck_distance(a, b)</code> と <code>gudhi.wasserstein.wasserstein_distance(a, b, order=1, internal_p=np.inf)</code> です．このページの距離はすべて，図の平面上の最大値ノルムで測っています．</p>
+  </section>
+</main>
+<script type="module" src="js/distances.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimisation | TDA in the browser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lang.js"></script>
+</head>
+<body>
+<main>
+  <h1><span lang="en">5. Optimisation</span><span lang="ja">5. 最適化</span></h1>
+  <p class="lead" lang="en">In a Vietoris–Rips filtration every birth value and every death value is the length of one particular edge. So these values can be differentiated with respect to the positions of the points, and a function of the persistence diagram can be minimised by gradient descent. Here the points move, one small step at a time, to change their own diagram.</p>
+  <p class="lead" lang="ja">Vietoris–Rips フィルトレーションでは，発生と消滅の値はどれも，ある一本の辺の長さです．したがって，これらの値は点の位置で微分でき，パーシステンス図の関数を勾配降下法で最小化できます．ここでは，点が少しずつ動いて，自分自身の図を変えていきます．</p>
+
+  <div class="controls">
+    <label>
+      <span><span lang="en">Starting shape</span><span lang="ja">最初の形</span></span>
+      <select id="shape">
+        <option value="uniform" data-en="Uniform random" data-ja="一様乱数">Uniform random</option>
+        <option value="circle" data-en="Circle" data-ja="円周">Circle</option>
+        <option value="two" data-en="Two circles" data-ja="二つの円周">Two circles</option>
+        <option value="clusters" data-en="Three clusters" data-ja="三つのクラスタ">Three clusters</option>
+      </select>
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Points</span><span lang="ja">点の数</span></span><output for="count"></output></span>
+      <input id="count" type="range" min="10" max="60" step="1" value="36">
+    </label>
+    <button id="resample" type="button"><span lang="en">New sample</span><span lang="ja">別の標本</span></button>
+  </div>
+
+  <div class="controls main">
+    <label>
+      <span><span lang="en">Objective</span><span lang="ja">目的</span></span>
+      <select id="objective">
+        <option value="one" data-en="Enlarge the longest-lived loop" data-ja="最も寿命の長い輪を大きくする">Enlarge the longest-lived loop</option>
+        <option value="all" data-en="Enlarge every loop" data-ja="すべての輪を大きくする">Enlarge every loop</option>
+        <option value="none" data-en="Remove the loops" data-ja="輪をなくす">Remove the loops</option>
+        <option value="spread" data-en="Spread the points apart (H0)" data-ja="点を互いに遠ざける（H0）">Spread the points apart (H0)</option>
+      </select>
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Step size</span><span lang="ja">ステップ幅</span></span><output for="rate"></output></span>
+      <input id="rate" type="range" min="0.001" max="0.02" step="0.001" value="0.005">
+    </label>
+    <button id="run" type="button"><span lang="en">Run</span><span lang="ja">実行</span></button>
+    <button id="step" type="button"><span lang="en">One step</span><span lang="ja">1 ステップ</span></button>
+    <button id="reset" type="button"><span lang="en">Back to the start</span><span lang="ja">最初に戻す</span></button>
+  </div>
+
+  <div class="panels">
+    <section class="panel">
+      <h2><span lang="en">Point cloud and gradient</span><span lang="ja">点群と勾配</span></h2>
+      <p class="hint" lang="en">An arrow shows where a point moves next. Solid lines are edges whose length is a birth value, dashed lines edges whose length is a death value. Points can be dragged.</p>
+      <p class="hint" lang="ja">矢印は，点が次に動く向きです．実線は長さが発生の値になる辺，破線は長さが消滅の値になる辺です．点はドラッグできます．</p>
+      <div class="plot"><canvas id="cloud" class="touch"></canvas></div>
+      <p class="readout" id="status"></p>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Persistence diagram</span><span lang="ja">パーシステンス図</span></h2>
+      <p class="hint" lang="en">The diagram of the current positions.</p>
+      <p class="hint" lang="ja">現在の配置の図です．</p>
+      <div class="plot"><canvas id="diagram"></canvas><div class="tip" hidden></div></div>
+      <p class="legend">
+        <span><svg viewBox="0 0 12 12"><circle class="h0" cx="6" cy="6" r="5"/></svg>H0</span>
+        <span><svg viewBox="0 0 12 12"><path class="h1" d="M6 0.5 11.5 11H0.5Z"/></svg>H1</span>
+      </p>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Objective against the number of steps</span><span lang="ja">ステップ数に対する目的関数の値</span></h2>
+      <p class="hint" id="quantity"></p>
+      <div class="plot"><canvas id="history"></canvas><div class="tip" hidden></div></div>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2><span lang="en">Things to try</span><span lang="ja">試してみること</span></h2>
+    <ol lang="en">
+      <li>With the first objective, press “One step” a few times. At most four points have an arrow: the two ends of the edge that creates the loop are pulled together, and the two ends of the longest edge of the triangle that kills it are pushed apart.</li>
+      <li>Run “Enlarge every loop” from the uniform sample. When the curve flattens, switch to “Remove the loops” without stopping.</li>
+      <li>Run “Spread the points apart”. This objective uses H0 only: every death value is the length of an edge of the minimum spanning tree, so all points receive a gradient.</li>
+    </ol>
+    <ol lang="ja">
+      <li>一つめの目的を選び，「1 ステップ」を何度か押してください．矢印が付くのは多くても 4 点です．輪を作る辺の両端は引き寄せられ，輪を消す三角形の最長辺の両端は押し離されます．</li>
+      <li>一様乱数の点群から「すべての輪を大きくする」を実行してください．曲線が平らになったら，止めずに「輪をなくす」へ切り替えてください．</li>
+      <li>「点を互いに遠ざける」を実行してください．この目的は H0 だけを使います．消滅の値はどれも最小全域木の辺の長さなので，すべての点に勾配が届きます．</li>
+    </ol>
+
+    <h2><span lang="en">Key takeaways</span><span lang="ja">まとめ</span></h2>
+    <ul lang="en">
+      <li>A birth or death value depends on two points only, so the gradient of a persistence term is sparse. This is why the loop grows slowly and unevenly.</li>
+      <li>Which edges carry the birth and death values changes as the points move. The objective is smooth only between such changes, and the curve on the right has kinks.</li>
+      <li>In applications a persistence term is usually added to another loss, to ask for a given number of components or loops. The notebook does this with PyTorch for images, point clouds and graph drawings.</li>
+    </ul>
+    <ul lang="ja">
+      <li>発生や消滅の値は 2 点にしか依存しないので，パーシステンスの項の勾配は疎になります．輪がゆっくり，不ぞろいに大きくなるのはこのためです．</li>
+      <li>どの辺が発生と消滅の値を担うかは，点が動くにつれて入れ替わります．目的関数が滑らかなのは入れ替わりの間だけで，右の曲線には折れ目があります．</li>
+      <li>応用では，パーシステンスの項を別の損失に加えて，連結成分や輪の数を指定するのが普通です．ノートブックでは，画像・点群・グラフ描画について PyTorch でこれを行います．</li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="js/optimise.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Point clouds | TDA in the browser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lang.js"></script>
+</head>
+<body>
+<main>
+  <h1><span lang="en">1. Point clouds</span><span lang="ja">1. 点群</span></h1>
+  <p class="lead" lang="en">Join two points when they are at most ε apart, and fill in a triangle when all three of its edges are present. As ε grows, components merge, and loops appear and are filled in. The persistence diagram records, for each of them, the value of ε at which it is born and the value at which it dies.</p>
+  <p class="lead" lang="ja">距離が ε 以下の二点を辺で結び，三辺がそろった三角形は塗りつぶします．ε を大きくすると，連結成分がつながり，輪ができては埋まります．そのそれぞれについて，発生したときの ε と消滅したときの ε を記録したものがパーシステンス図です．</p>
+
+  <div class="controls">
+    <label>
+      <span><span lang="en">Shape</span><span lang="ja">形</span></span>
+      <select id="shape">
+        <option value="circle" data-en="Circle" data-ja="円周">Circle</option>
+        <option value="two" data-en="Two circles" data-ja="二つの円周">Two circles</option>
+        <option value="eight" data-en="Figure eight" data-ja="8 の字">Figure eight</option>
+        <option value="clusters" data-en="Three clusters" data-ja="三つのクラスタ">Three clusters</option>
+        <option value="uniform" data-en="Uniform random" data-ja="一様乱数">Uniform random</option>
+        <option value="empty" data-en="Empty (place your own)" data-ja="空（自分で置く）">Empty (place your own)</option>
+      </select>
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Points</span><span lang="ja">点の数</span></span><output for="count"></output></span>
+      <input id="count" type="range" min="5" max="150" step="1" value="40">
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Noise</span><span lang="ja">ノイズ</span></span><output for="noise"></output></span>
+      <input id="noise" type="range" min="0" max="0.08" step="0.002" value="0.02">
+    </label>
+    <button id="resample" type="button"><span lang="en">New sample</span><span lang="ja">別の標本</span></button>
+  </div>
+
+  <div class="controls main">
+    <label class="wide">
+      <span class="caption"><span><span lang="en">Scale ε</span><span lang="ja">スケール ε</span></span><output for="epsilon"></output></span>
+      <input id="epsilon" type="range" min="0" max="1" step="0.0025" value="0.2">
+    </label>
+    <button id="play" type="button"><span lang="en">Play</span><span lang="ja">再生</span></button>
+    <label class="check"><input id="discs" type="checkbox" checked><span lang="en">Discs of diameter ε</span><span lang="ja">直径 ε の円板</span></label>
+  </div>
+
+  <div class="panels">
+    <section class="panel">
+      <h2><span lang="en">Vietoris–Rips complex</span><span lang="ja">Vietoris–Rips 複体</span></h2>
+      <p class="hint" lang="en">Click to add a point, drag to move it, double-click to remove it.</p>
+      <p class="hint" lang="ja">クリックで点を追加，ドラッグで移動，ダブルクリックで削除．</p>
+      <div class="plot"><canvas id="cloud" class="touch"></canvas></div>
+      <p class="readout" id="betti"></p>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Persistence diagram</span><span lang="ja">パーシステンス図</span></h2>
+      <p class="hint" lang="en">Point at a marker of H1 to see a loop that represents it and the triangle that kills it. Click to move ε into its lifetime.</p>
+      <p class="hint" lang="ja">H1 のマーカーを指すと，それを代表する輪と，それを消す三角形が表示されます．クリックすると ε がその寿命の中に移ります．</p>
+      <div class="plot"><canvas id="diagram"></canvas><div class="tip" hidden></div></div>
+      <p class="legend">
+        <span><svg viewBox="0 0 12 12"><circle class="h0" cx="6" cy="6" r="5"/></svg>H0 <span lang="en">(components)</span><span lang="ja">（連結成分）</span></span>
+        <span><svg viewBox="0 0 12 12"><path class="h1" d="M6 0.5 11.5 11H0.5Z"/></svg>H1 <span lang="en">(loops)</span><span lang="ja">（輪）</span></span>
+      </p>
+      <details class="values">
+        <summary><span lang="en">Longest-lived classes</span><span lang="ja">寿命の長いクラス</span></summary>
+        <table id="values"></table>
+      </details>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Barcode</span><span lang="ja">バーコード</span></h2>
+      <p class="hint" lang="en">The same classes as intervals. The bars crossed by the dashed line are alive at ε.</p>
+      <p class="hint" lang="ja">同じクラスを区間として描いたものです．破線と交わるバーが，ε で生きているクラスです．</p>
+      <div class="plot"><canvas id="barcode"></canvas><div class="tip" hidden></div></div>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2><span lang="en">Things to try</span><span lang="ja">試してみること</span></h2>
+    <ol lang="en">
+      <li>Start with the circle and move ε slowly. The loop is born when the last gap between neighbouring points closes, and it dies when triangles cover the middle. Its marker is the orange triangle far from the diagonal.</li>
+      <li>Raise the noise. The long-lived class moves towards the diagonal, and short-lived classes appear right next to it.</li>
+      <li>Drag one point away from the circle, then drop a few points into the middle. Compare how much the diagram changes in the two cases.</li>
+    </ol>
+    <ol lang="ja">
+      <li>円周の例で ε をゆっくり動かしてください．隣り合う点の間の最後のすき間が閉じたときに輪が発生し，三角形が中央を覆ったときに消滅します．対角線から離れた橙色の三角形がこの輪です．</li>
+      <li>ノイズを大きくしてください．寿命の長いクラスは対角線に近づき，対角線のすぐそばに寿命の短いクラスが現れます．</li>
+      <li>一点を円周から引き離し，次に中央へ数点を置いてください．二つの場合で，図の変わり方を比べてください．</li>
+    </ol>
+
+    <h2><span lang="en">Key takeaways</span><span lang="ja">まとめ</span></h2>
+    <ul lang="en">
+      <li>H0 records how components merge, and H1 records loops. A class far from the diagonal is present over a wide range of scales.</li>
+      <li>Classes next to the diagonal come from the sampling and from noise. The diagram does not discard them; where to draw the line is left to you.</li>
+      <li>The diagram depends only on the distances between the points, so rotating or translating the cloud does not change it.</li>
+    </ul>
+    <ul lang="ja">
+      <li>H0 は連結成分がつながっていく様子を，H1 は輪を記録します．対角線から遠いクラスは，広い範囲のスケールで存在しています．</li>
+      <li>対角線のそばのクラスは，標本の取り方とノイズから生じます．図はそれらを捨てません．どこで線を引くかは使う側が決めます．</li>
+      <li>図は点の間の距離だけで決まるので，点群を回転や平行移動しても変わりません．</li>
+    </ul>
+    <p lang="en">In Python, <code>ripser(points)["dgms"]</code> returns the same two diagrams, with the same scale ε.</p>
+    <p lang="ja">Python では <code>ripser(points)["dgms"]</code> が同じ二つの図を返します．スケール ε の取り方も同じです．</p>
+  </section>
+</main>
+<script type="module" src="js/points.js"></script>
+</body>
+</html>

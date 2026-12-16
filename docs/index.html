@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TDA in the browser</title>
+  <meta name="description" content="Interactive pages for trying persistent homology in the browser: point clouds, images, time series, distances between diagrams and optimisation.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lang.js"></script>
+</head>
+<body>
+<main>
+  <h1><span lang="en">Topological data analysis in the browser</span><span lang="ja">ブラウザで試すトポロジカルデータ解析</span></h1>
+  <p class="lead" lang="en">Five pages for trying persistent homology without installing anything. Each one follows a notebook of the <a href="https://github.com/shizuo-kaji/TutorialTopologicalDataAnalysis">Tutorial on Topological Data Analysis</a>: you change the data or a parameter, and the persistence diagram is recomputed at once.</p>
+  <p class="lead" lang="en">The pages cover only a part of the notebooks and keep to small data. For the code, for larger examples and for the topics left out here, open the notebooks in Colab.</p>
+  <p class="lead" lang="ja">何もインストールせずにパーシステントホモロジーを試せる，五つのページです．どれも <a href="https://github.com/shizuo-kaji/TutorialTopologicalDataAnalysis">Tutorial on Topological Data Analysis</a> のノートブックに対応していて，データやパラメータを変えると，その場でパーシステンス図が計算し直されます．</p>
+  <p class="lead" lang="ja">扱うのはノートブックの内容の一部で，データも小さなものに限っています．コード，より大きな例，ここで省いた話題については，Colab でノートブックを開いてください．</p>
+
+  <table class="contents">
+    <tr>
+      <th><span lang="en">Page</span><span lang="ja">ページ</span></th>
+      <th><span lang="en">What you can do</span><span lang="ja">できること</span></th>
+      <th><span lang="en">Notebook</span><span lang="ja">ノートブック</span></th>
+    </tr>
+    <tr>
+      <td><a href="points.html">1. <span lang="en">Point clouds</span><span lang="ja">点群</span></a></td>
+      <td>
+        <span lang="en">Place and move points, change the scale ε, and watch the Vietoris–Rips complex, its persistence diagram and its barcode.</span>
+        <span lang="ja">点を置いて動かし，スケール ε を変えながら，Vietoris–Rips 複体とそのパーシステンス図，バーコードを見ます．</span>
+      </td>
+      <td><a href="https://colab.research.google.com/github/shizuo-kaji/TutorialTopologicalDataAnalysis/blob/master/01_PointClouds.ipynb">01_PointClouds</a></td>
+    </tr>
+    <tr>
+      <td><a href="images.html">2. <span lang="en">Images</span><span lang="ja">画像</span></a></td>
+      <td>
+        <span lang="en">Sweep a threshold over a greyscale image and follow its dark regions and holes. Works with your own image, and you can draw on it.</span>
+        <span lang="ja">グレースケール画像のしきい値を動かし，暗い領域と穴を追います．手元の画像も使え，画像に描き込むこともできます．</span>
+      </td>
+      <td><a href="https://colab.research.google.com/github/shizuo-kaji/TutorialTopologicalDataAnalysis/blob/master/02_Images.ipynb">02_Images</a></td>
+    </tr>
+    <tr>
+      <td><a href="series.html">3. <span lang="en">Time series</span><span lang="ja">時系列</span></a></td>
+      <td>
+        <span lang="en">Two views of a signal: the sublevel filtration, which pairs minima with maxima, and the delay embedding, in which a periodic signal becomes a loop.</span>
+        <span lang="ja">信号を二通りに見ます．極小点と極大点を対にする下位集合フィルトレーションと，周期的な信号が輪になる遅延埋め込みです．</span>
+      </td>
+      <td><a href="https://colab.research.google.com/github/shizuo-kaji/TutorialTopologicalDataAnalysis/blob/master/04_TimeSeries.ipynb">04_TimeSeries</a></td>
+    </tr>
+    <tr>
+      <td><a href="distances.html">4. <span lang="en">Distances</span><span lang="ja">図の間の距離</span></a></td>
+      <td>
+        <span lang="en">Perturb a point cloud and see the matching between the two diagrams, the bottleneck and Wasserstein distances, and the stability bound.</span>
+        <span lang="ja">点群を乱して，二つの図の間の対応，ボトルネック距離と Wasserstein 距離，安定性定理の上界を見ます．</span>
+      </td>
+      <td><a href="https://colab.research.google.com/github/shizuo-kaji/TutorialTopologicalDataAnalysis/blob/master/05_DistancesAndStatistics.ipynb">05_DistancesAndStatistics</a></td>
+    </tr>
+    <tr>
+      <td><a href="optimise.html">5. <span lang="en">Optimisation</span><span lang="ja">最適化</span></a></td>
+      <td>
+        <span lang="en">Let the points move by gradient descent on a function of their own diagram, and see which points the gradient reaches.</span>
+        <span lang="ja">点群自身の図の関数に対する勾配降下法で点を動かし，勾配がどの点に届くかを見ます．</span>
+      </td>
+      <td><a href="https://colab.research.google.com/github/shizuo-kaji/TutorialTopologicalDataAnalysis/blob/master/08_Optimisation.ipynb">08_Optimisation</a></td>
+    </tr>
+  </table>
+
+  <section class="notes">
+    <h2><span lang="en">Reading a persistence diagram</span><span lang="ja">パーシステンス図の読み方</span></h2>
+    <ul lang="en">
+      <li>Every marker is one class: a connected component (H0, a blue disc) or a loop or hole (H1, an orange triangle).</li>
+      <li>The horizontal coordinate is the parameter value at which the class is born, and the vertical coordinate is the value at which it dies. A component that never dies is drawn on the line marked ∞.</li>
+      <li>The vertical distance to the diagonal is the lifetime. Classes far from the diagonal are present over a wide range of the parameter.</li>
+    </ul>
+    <ul lang="ja">
+      <li>マーカー一つが一つのクラスです．連結成分（H0，青い丸）か，輪または穴（H1，橙色の三角形）を表します．</li>
+      <li>横座標はクラスが発生したときのパラメータの値，縦座標は消滅したときの値です．最後まで消滅しない連結成分は，∞ と書いた線の上に描きます．</li>
+      <li>対角線までの縦の距離が寿命です．対角線から遠いクラスは，パラメータの広い範囲にわたって存在しています．</li>
+    </ul>
+
+    <h2><span lang="en">About the computation</span><span lang="ja">計算について</span></h2>
+    <p lang="en">Everything is computed in the browser by plain JavaScript; an image you open is not sent anywhere. The pages compute H0 and H1 with coefficients in the field of two elements, for at most 150 points or for images of 96 × 96 pixels. The results were checked against Ripser, CubicalRipser and GUDHI.</p>
+    <p lang="ja">計算はすべてブラウザの中の JavaScript で行っていて，開いた画像がどこかに送られることはありません．計算するのは二元体係数の H0 と H1 で，点群は 150 点まで，画像は 96 × 96 画素です．結果は Ripser，CubicalRipser，GUDHI と照合してあります．</p>
+  </section>
+</main>
+<script type="module">
+  import { initPage } from "./js/lib/common.js";
+  initPage();
+</script>
+</body>
+</html>

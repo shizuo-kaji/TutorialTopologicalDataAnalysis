@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time series | TDA in the browser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lang.js"></script>
+</head>
+<body>
+<main>
+  <h1><span lang="en">3. Time series</span><span lang="ja">3. 時系列</span></h1>
+  <p class="lead" lang="en">There are two common ways to apply persistent homology to a signal. The first treats it as a one-dimensional image and takes the sublevel filtration: every valley gives a class of H0. The second plots x(t) against x(t + τ), and looks for loops in the resulting point cloud.</p>
+  <p class="lead" lang="ja">信号にパーシステントホモロジーを使う方法は，主に二つあります．一つは，信号を一次元の画像とみなして下位集合フィルトレーションを取る方法で，谷の一つ一つが H0 のクラスになります．もう一つは，x(t) と x(t + τ) を座標として点を打ち，できた点群の中の輪を探す方法です．</p>
+
+  <div class="controls">
+    <label>
+      <span class="caption"><span><span lang="en">Frequency</span><span lang="ja">周波数</span></span><output for="first"></output></span>
+      <input id="first" type="range" min="1" max="6" step="0.5" value="3">
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Amplitude of a second wave</span><span lang="ja">第二の波の振幅</span></span><output for="amplitude"></output></span>
+      <input id="amplitude" type="range" min="0" max="1" step="0.05" value="0">
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Its frequency</span><span lang="ja">その周波数</span></span><output for="second"></output></span>
+      <input id="second" type="range" min="2" max="14" step="0.5" value="9">
+    </label>
+    <label>
+      <span class="caption"><span><span lang="en">Noise</span><span lang="ja">ノイズ</span></span><output for="noise"></output></span>
+      <input id="noise" type="range" min="0" max="0.5" step="0.01" value="0.05">
+    </label>
+    <button id="resample" type="button"><span lang="en">New noise</span><span lang="ja">別のノイズ</span></button>
+  </div>
+
+  <div class="panels pairs">
+    <section class="panel">
+      <h2><span lang="en">Signal and sublevel set</span><span lang="ja">信号と下位集合</span></h2>
+      <p class="hint" lang="en">The part of the signal below the level is drawn in blue.</p>
+      <p class="hint" lang="ja">しきい値より下の部分を青で描いています．</p>
+      <div class="plot"><canvas id="signal"></canvas></div>
+      <div class="controls">
+        <label class="wide">
+          <span class="caption"><span><span lang="en">Level</span><span lang="ja">しきい値</span></span><output for="level"></output></span>
+          <input id="level" type="range" min="-2" max="2" step="0.01" value="0">
+        </label>
+      </div>
+      <p class="readout" id="valleys"></p>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Sublevel persistence of the signal (H0)</span><span lang="ja">信号の下位集合パーシステンス（H0）</span></h2>
+      <p class="hint" lang="en">Point at a marker: the class is born at a local minimum and dies at a local maximum.</p>
+      <p class="hint" lang="ja">マーカーを指してください．クラスは極小点で発生し，極大点で消滅します．</p>
+      <div class="plot"><canvas id="diagram0"></canvas><div class="tip" hidden></div></div>
+      <details class="values">
+        <summary><span lang="en">Longest-lived classes</span><span lang="ja">寿命の長いクラス</span></summary>
+        <table id="values0"></table>
+      </details>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Delay embedding</span><span lang="ja">遅延埋め込み</span></h2>
+      <p class="hint" lang="en">Each point is (x(t), x(t + τ)). The thin line joins consecutive times.</p>
+      <p class="hint" lang="ja">各点は (x(t), x(t + τ)) です．細い線は時刻の順に点を結んでいます．</p>
+      <div class="plot"><canvas id="embedding"></canvas></div>
+      <div class="controls">
+        <label class="wide">
+          <span class="caption"><span><span lang="en">Delay τ (in samples)</span><span lang="ja">遅延 τ（標本数）</span></span><output for="delay"></output></span>
+          <input id="delay" type="range" min="1" max="60" step="1" value="17">
+        </label>
+      </div>
+      <p class="readout" id="loop"></p>
+    </section>
+    <section class="panel">
+      <h2><span lang="en">Vietoris–Rips persistence of the embedding (H1)</span><span lang="ja">埋め込みの Vietoris–Rips パーシステンス（H1）</span></h2>
+      <p class="hint" lang="en">Point at a marker to see a loop that represents the class.</p>
+      <p class="hint" lang="ja">マーカーを指すと，そのクラスを代表する輪が表示されます．</p>
+      <div class="plot"><canvas id="diagram1"></canvas><div class="tip" hidden></div></div>
+      <details class="values">
+        <summary><span lang="en">Longest-lived classes</span><span lang="ja">寿命の長いクラス</span></summary>
+        <table id="values1"></table>
+      </details>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2><span lang="en">Things to try</span><span lang="ja">試してみること</span></h2>
+    <ol lang="en">
+      <li>Raise the noise. In the upper diagram many classes appear next to the diagonal, while the classes of the large valleys hardly move. The lifetime of a class is the depth of its valley.</li>
+      <li>Move the delay τ. When τ is a quarter of the period the loop is round and its class is far from the diagonal. When τ is half the period the loop collapses onto a line and the class disappears.</li>
+      <li>Give the second wave some amplitude. The valleys now have different depths. The embedded curve is no longer round: it folds into several lobes, and H1 shows several classes of shorter lifetime.</li>
+    </ol>
+    <ol lang="ja">
+      <li>ノイズを大きくしてください．上の図では対角線のそばに多くのクラスが現れますが，大きな谷に対応するクラスはほとんど動きません．クラスの寿命は谷の深さです．</li>
+      <li>遅延 τ を動かしてください．τ が周期の 4 分の 1 のとき輪は丸く，そのクラスは対角線から離れます．τ が周期の半分になると輪は線分につぶれ，クラスは消えます．</li>
+      <li>第二の波に振幅を与えてください．谷の深さがそろわなくなります．埋め込んだ曲線は丸くなくなり，いくつかの小さな輪に分かれて，H1 には寿命の短いクラスが複数現れます．</li>
+    </ol>
+
+    <h2><span lang="en">Key takeaways</span><span lang="ja">まとめ</span></h2>
+    <ul lang="en">
+      <li>The sublevel filtration pairs each local minimum with a local maximum. It records the heights of the oscillations and ignores how they are spaced in time.</li>
+      <li>A delay embedding turns a periodic signal into a closed curve, so H1 of the point cloud detects periodicity without the period being known.</li>
+      <li>The result of the second method depends on τ. It is a parameter to choose, and a poor choice hides the loop.</li>
+    </ul>
+    <ul lang="ja">
+      <li>下位集合フィルトレーションは，極小点と極大点を対にします．振動の高さを記録し，時間軸上の間隔は見ません．</li>
+      <li>遅延埋め込みは周期的な信号を閉曲線に変えます．そのため，点群の H1 を見れば，周期を知らなくても周期性を検出できます．</li>
+      <li>二つめの方法の結果は τ に依存します．τ は選ぶべきパラメータで，選び方が悪いと輪は見えなくなります．</li>
+    </ul>
+    <p lang="en">In Python: <code>cripser.compute_ph(signal, maxdim=0)</code> for the first method, and <code>ripser(embedding)</code> for the second. Here the embedding is thinned to at most 120 points before the computation.</p>
+    <p lang="ja">Python では，一つめが <code>cripser.compute_ph(signal, maxdim=0)</code>，二つめが <code>ripser(embedding)</code> です．このページでは，埋め込んだ点を 120 点以下に間引いてから計算しています．</p>
+  </section>
+</main>
+<script type="module" src="js/series.js"></script>
+</body>
+</html>
