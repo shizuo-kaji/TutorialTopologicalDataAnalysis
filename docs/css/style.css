@@ -58,6 +58,15 @@ a {
   color: var(--link);
 }
 
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
 header.site {
   display: flex;
   flex-wrap: wrap;
@@ -378,6 +387,34 @@ details.values td {
 }
 
 /* Overview page */
+figure.scheme {
+  margin: 18px 0;
+  max-width: 980px;
+}
+
+.scheme-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+figure.scheme img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  figure.scheme img {
+    min-width: 760px;
+  }
+}
+
+figure.scheme figcaption {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
 table.contents {
   border-collapse: collapse;
   margin: 14px 0;

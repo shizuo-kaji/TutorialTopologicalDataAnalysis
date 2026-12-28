@@ -200,7 +200,8 @@ function showTip(tip, canvas, px, py, rows) {
   const toRight = px < canvas.clientWidth / 2;
   tip.style.left = toRight ? `${px + 14}px` : "";
   tip.style.right = toRight ? "" : `${canvas.clientWidth - px + 14}px`;
-  tip.style.top = `${Math.max(0, py - 10)}px`;
+  const maxTop = Math.max(0, canvas.clientHeight - tip.offsetHeight - 4);
+  tip.style.top = `${Math.max(0, Math.min(py - 10, maxTop))}px`;
 }
 
 function tipRows(group, cls) {
@@ -473,7 +474,7 @@ export class LineChart {
     });
     canvas.addEventListener("click", (event) => {
       this.pointer(event);
-      if (this.cursor !== null) this.onPick(this.series[0].points[this.cursor][0]);
+      if (this.cursor !== null && this.series[0]?.points[this.cursor]) this.onPick(this.series[0].points[this.cursor][0]);
     });
     new ResizeObserver(() => this.draw()).observe(canvas);
     onRedraw(() => this.draw());
@@ -542,7 +543,7 @@ export class LineChart {
       const lx = frame.x(this.level);
       referenceLine(ctx, lx, frame.bottom, lx, frame.top, `${this.levelName} = ${format(this.level)}`, width);
     }
-    if (this.cursor !== null && this.series[0].points[this.cursor]) {
+    if (this.cursor !== null && this.series[0]?.points[this.cursor]) {
       const cx = Math.round(frame.x(this.series[0].points[this.cursor][0])) + 0.5;
       ctx.strokeStyle = colour("--ink-2");
       ctx.lineWidth = 1;

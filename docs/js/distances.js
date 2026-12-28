@@ -20,9 +20,13 @@ const state = {
   directions: [],
   extra: [],
   b: [],
+  delta: 0.03,
   classesA: [],
   classesB: [],
+  hausdorff: 0,
+  results: { bottleneck: { distance: 0, pairs: [] }, w1: { distance: 0, pairs: [] }, w2: { distance: 0, pairs: [] } },
   matching: { distance: 0, pairs: [] },
+  chartData: null,
 };
 
 const diagram = new DiagramView(document.getElementById("diagram"), {
@@ -125,13 +129,18 @@ diagram.overlay = drawMatching;
 
 function update() {
   const delta = deltaRange.value;
+  state.delta = delta;
   state.b = perturbed(delta);
   state.classesB = classes(state.b);
   const a = diagramOf(state.classesA);
   const b = diagramOf(state.classesB);
-  const results = { bottleneck: bottleneck(a, b), w1: wasserstein(a, b, 1), w2: wasserstein(a, b, 2) };
-  state.matching = results[kindSelect.value];
+  state.results = { bottleneck: bottleneck(a, b), w1: wasserstein(a, b, 1), w2: wasserstein(a, b, 2) };
+  state.matching = state.results[kindSelect.value];
+  state.hausdorff = hausdorff(state.a, state.b);
+  render();
+}
 
+function render() {
   const dimension = degree();
   const style = { colour: dimension === 0 ? "--h0" : "--h1", marker: dimension === 0 ? "circle" : "triangle" };
   let limit = 0.2;
@@ -144,17 +153,17 @@ function update() {
     min: 0,
     max: Math.ceil(limit * 1.1 * 20) / 20,
   });
-  chart.update({ level: delta, levelName: "δ" });
+  chart.update({ level: state.delta, levelName: "δ" });
   drawClouds();
 
-  const distance = hausdorff(state.a, state.b);
+  const distance = state.hausdorff;
   document.getElementById("hausdorff").textContent = t(
     `Hausdorff distance between A and B: ${format(distance)}.`,
     `A と B の Hausdorff 距離: ${format(distance)}．`,
   );
   document.getElementById("distances").textContent = t(
-    `Bottleneck ${format(results.bottleneck.distance)} (bound ${format(2 * distance)}), 1-Wasserstein ${format(results.w1.distance)}, 2-Wasserstein ${format(results.w2.distance)}.`,
-    `ボトルネック ${format(results.bottleneck.distance)}（上界 ${format(2 * distance)}），1-Wasserstein ${format(results.w1.distance)}，2-Wasserstein ${format(results.w2.distance)}．`,
+    `Bottleneck ${format(state.results.bottleneck.distance)} (bound ${format(2 * distance)}), 1-Wasserstein ${format(state.results.w1.distance)}, 2-Wasserstein ${format(state.results.w2.distance)}.`,
+    `ボトルネック ${format(state.results.bottleneck.distance)}（上界 ${format(2 * distance)}），1-Wasserstein ${format(state.results.w1.distance)}，2-Wasserstein ${format(state.results.w2.distance)}．`,
   );
 }
 
@@ -169,10 +178,17 @@ function drawChart() {
     measured.push([delta, bottleneck(a, diagramOf(classes(b)), false).distance]);
     bound.push([delta, 2 * hausdorff(state.a, b)]);
   }
-  document.getElementById("key").setAttribute("class", degree() === 0 ? "h0" : "h1");
+  state.chartData = { measured, bound, degree: degree() };
+  renderChart();
+}
+
+function renderChart() {
+  if (!state.chartData) return;
+  const { measured, bound, degree: chartDegree } = state.chartData;
+  document.getElementById("key").setAttribute("class", chartDegree === 0 ? "h0" : "h1");
   chart.update({
     series: [
-      { name: t("bottleneck", "ボトルネック"), colour: degree() === 0 ? "--h0" : "--h1", points: measured },
+      { name: t("bottleneck", "ボトルネック"), colour: chartDegree === 0 ? "--h0" : "--h1", points: measured },
       { name: t("2 × Hausdorff", "Hausdorff の 2 倍"), colour: "--ink-2", dashed: true, points: bound },
     ],
     xRange: [0, 0.1],
@@ -207,7 +223,10 @@ function changeDegree() {
 
 shapeSelect.addEventListener("change", resample);
 degreeSelect.addEventListener("change", changeDegree);
-kindSelect.addEventListener("change", update);
+kindSelect.addEventListener("change", () => {
+  state.matching = state.results[kindSelect.value];
+  render();
+});
 document.getElementById("resample").addEventListener("click", () => {
   state.seed += 1;
   resample();
@@ -215,7 +234,7 @@ document.getElementById("resample").addEventListener("click", () => {
 
 new ResizeObserver(drawClouds).observe(cloudCanvas);
 onRedraw(() => {
-  update();
-  drawChart();
+  render();
+  renderChart();
 });
 resample();

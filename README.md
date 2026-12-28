@@ -5,6 +5,8 @@ Hands-on notebooks on topological data analysis (TDA) with Python. Every noteboo
 
 Python によるトポロジカルデータ解析（TDA）の実習用ノートブックです．どれも Google Colaboratory でそのまま実行できます．説明は英語と日本語の両方で書いてあります．
 
+![Topological data analysis pipeline: input data (point clouds, images and volumes, time series, graphs and videos) to filtrations (Vietoris–Rips, Alpha, DTM, cubical, sublevel, zigzag, extended, multiparameter) to persistence diagrams (H0, H1, H2) to downstream analysis (distances and statistics, vectorisation and machine learning, optimisation).](docs/assets/scheme.svg)
+
 ## In the browser
 
 [TDA in the browser](https://shizuo-kaji.github.io/TutorialTopologicalDataAnalysis/) is a small web app for trying persistent homology without Python. It has five pages: point clouds, images, time series, distances between diagrams, and optimisation. Each follows one of the notebooks below. The app covers only a part of what the notebooks do, and computes H0 and H1 for small data.

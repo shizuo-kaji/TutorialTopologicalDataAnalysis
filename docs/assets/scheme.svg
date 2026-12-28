@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 370" width="980" height="370" role="img" aria-labelledby="tda-scheme-title tda-scheme-desc">
+  <title id="tda-scheme-title">Topological Data Analysis Pipeline</title>
+  <desc id="tda-scheme-desc">Overview of the four stages in TutorialTopologicalDataAnalysis: input data (point clouds, images and volumes, time series, graphs and videos), filtrations (Vietoris–Rips, Alpha, DTM, cubical, sublevel, zigzag, extended, and multiparameter), persistent homology diagrams (H0 components, H1 loops/holes, and H2 voids in 3D), and downstream analysis (distances and statistics, vectorisation and machine learning, and differentiable optimisation).</desc>
+  <defs>
+    <style>
+      .sans { font-family: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      .title { font-size: 16px; font-weight: 650; fill: #1b1b1b; }
+      .subtitle { font-size: 11px; fill: #5c5c5c; }
+      .stage-title { font-size: 12.5px; font-weight: 650; fill: #1b1b1b; }
+      .item-title { font-size: 11.2px; font-weight: 600; fill: #1b1b1b; }
+      .item-sub { font-size: 9.4px; fill: #5c5c5c; }
+      .item-note { font-size: 9.5px; font-weight: 600; fill: #333333; }
+      .badge { font-size: 8.8px; font-weight: 500; fill: #0b5f93; }
+      .badge-muted { font-size: 8.8px; fill: #666666; }
+      .axis-lbl { font-size: 9.5px; fill: #5c5c5c; }
+      .tiny-lbl { font-size: 8.4px; fill: #5c5c5c; }
+      .lifetime-lbl { font-size: 8.8px; font-weight: 600; fill: #9c6200; }
+      .legend-lbl { font-size: 10px; fill: #444444; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#888884"/>
+    </marker>
+    <marker id="arrow-sm" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M 1 1.2 L 6.8 4 L 1 6.8 z" fill="#999994"/>
+    </marker>
+    <marker id="grad-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M 1 1.2 L 6.8 4 L 1 6.8 z" fill="#0b5f93"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card (guaranteed contrast on light and dark README themes) -->
+  <rect x="0.5" y="0.5" width="979" height="369" rx="10" fill="#fbfbfa" stroke="#d9d9d6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="20" y="29" class="sans title">Topological Data Analysis Pipeline</text>
+  <text x="20" y="47" class="sans subtitle">Notebooks 00–08 (Python / Colab) and companion browser pages p.1–p.5 (docs/)</text>
+
+  <!-- Stage 1: Data -->
+  <rect x="20" y="64" width="190" height="252" rx="7" fill="#f3f3f0" stroke="#dfdfda" stroke-width="1"/>
+  <text x="32" y="84" class="sans stage-title">1. Data</text>
+
+  <!-- 1a: Point clouds -->
+  <rect x="32" y="98" width="166" height="44" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <rect x="40" y="106" width="32" height="28" rx="4" fill="#f7f7f4" stroke="#eaeae5" stroke-width="0.8"/>
+  <circle cx="51" cy="115" r="2" fill="#1b1b1b"/>
+  <circle cx="62" cy="113" r="2" fill="#1b1b1b"/>
+  <circle cx="66" cy="122" r="2" fill="#1b1b1b"/>
+  <circle cx="58" cy="128" r="2" fill="#1b1b1b"/>
+  <circle cx="48" cy="124" r="2" fill="#1b1b1b"/>
+  <circle cx="56" cy="120" r="1.4" fill="#777777"/>
+  <text x="80" y="117" class="sans item-title">Point clouds</text>
+  <text x="80" y="131" class="sans badge">01 · p.1</text>
+
+  <!-- 1b: Images & volumes -->
+  <rect x="32" y="150" width="166" height="44" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <rect x="40" y="158" width="32" height="28" rx="4" fill="#f7f7f4" stroke="#eaeae5" stroke-width="0.8"/>
+  <rect x="46" y="162" width="6.5" height="6.5" fill="#cfcfca"/>
+  <rect x="52.5" y="162" width="6.5" height="6.5" fill="#4f4f4c"/>
+  <rect x="59" y="162" width="6.5" height="6.5" fill="#b0b0ab"/>
+  <rect x="46" y="168.5" width="6.5" height="6.5" fill="#3a3a38"/>
+  <rect x="52.5" y="168.5" width="6.5" height="6.5" fill="#ecece8"/>
+  <rect x="59" y="168.5" width="6.5" height="6.5" fill="#2d2d2b"/>
+  <rect x="46" y="175" width="6.5" height="6.5" fill="#8f8f8a"/>
+  <rect x="52.5" y="175" width="6.5" height="6.5" fill="#3a3a38"/>
+  <rect x="59" y="175" width="6.5" height="6.5" fill="#d9d9d4"/>
+  <text x="80" y="169" class="sans item-title">Images &amp; volumes</text>
+  <text x="80" y="183" class="sans badge">02, 03 · p.2</text>
+
+  <!-- 1c: Time series -->
+  <rect x="32" y="202" width="166" height="44" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <rect x="40" y="210" width="32" height="28" rx="4" fill="#f7f7f4" stroke="#eaeae5" stroke-width="0.8"/>
+  <path d="M 43 224 C 46 214, 50 214, 53 224 C 56 234, 60 234, 63 224 C 65 217, 67 217, 69 224" fill="none" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="80" y="221" class="sans item-title">Time series</text>
+  <text x="80" y="235" class="sans badge">04 · p.3</text>
+
+  <!-- 1d: Graphs & videos -->
+  <rect x="32" y="254" width="166" height="44" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <rect x="40" y="262" width="32" height="28" rx="4" fill="#f7f7f4" stroke="#eaeae5" stroke-width="0.8"/>
+  <line x1="47" y1="278" x2="55" y2="269" stroke="#5c5c5c" stroke-width="1.2"/>
+  <line x1="55" y1="269" x2="65" y2="274" stroke="#5c5c5c" stroke-width="1.2"/>
+  <line x1="47" y1="278" x2="59" y2="283" stroke="#5c5c5c" stroke-width="1.2"/>
+  <line x1="59" y1="283" x2="65" y2="274" stroke="#5c5c5c" stroke-width="1.2"/>
+  <circle cx="47" cy="278" r="2.2" fill="#1b1b1b"/>
+  <circle cx="55" cy="269" r="2.2" fill="#1b1b1b"/>
+  <circle cx="65" cy="274" r="2.2" fill="#1b1b1b"/>
+  <circle cx="59" cy="283" r="2.2" fill="#1b1b1b"/>
+  <text x="80" y="273" class="sans item-title">Graphs &amp; videos</text>
+  <text x="80" y="287" class="sans badge-muted">00, 01, 03, 06, 08</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="210" y1="190" x2="229" y2="190" stroke="#888884" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Filtration -->
+  <rect x="232" y="64" width="218" height="252" rx="7" fill="#f3f3f0" stroke="#dfdfda" stroke-width="1"/>
+  <text x="244" y="84" class="sans stage-title">2. Filtration</text>
+
+  <!-- Mini 3-step growing Vietoris–Rips illustration -->
+  <rect x="244" y="98" width="194" height="72" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <!-- Frame a: vertices -->
+  <circle cx="268" cy="116" r="2.1" fill="#1b1b1b"/>
+  <circle cx="288" cy="116" r="2.1" fill="#1b1b1b"/>
+  <circle cx="288" cy="136" r="2.1" fill="#1b1b1b"/>
+  <circle cx="268" cy="136" r="2.1" fill="#1b1b1b"/>
+  <text x="278" y="159" class="sans tiny-lbl" text-anchor="middle">components</text>
+
+  <line x1="300" y1="126" x2="313" y2="126" stroke="#999994" stroke-width="1.1" marker-end="url(#arrow-sm)"/>
+
+  <!-- Frame b: discs + loop -->
+  <circle cx="331" cy="116" r="10.2" fill="#0173b2" fill-opacity="0.14"/>
+  <circle cx="351" cy="116" r="10.2" fill="#0173b2" fill-opacity="0.14"/>
+  <circle cx="351" cy="136" r="10.2" fill="#0173b2" fill-opacity="0.14"/>
+  <circle cx="331" cy="136" r="10.2" fill="#0173b2" fill-opacity="0.14"/>
+  <rect x="331" y="116" width="20" height="20" fill="none" stroke="#5c5c5c" stroke-width="1.3"/>
+  <circle cx="331" cy="116" r="2.1" fill="#1b1b1b"/>
+  <circle cx="351" cy="116" r="2.1" fill="#1b1b1b"/>
+  <circle cx="351" cy="136" r="2.1" fill="#1b1b1b"/>
+  <circle cx="331" cy="136" r="2.1" fill="#1b1b1b"/>
+  <text x="341" y="159" class="sans tiny-lbl" text-anchor="middle">loop born</text>
+
+  <line x1="363" y1="126" x2="376" y2="126" stroke="#999994" stroke-width="1.1" marker-end="url(#arrow-sm)"/>
+
+  <!-- Frame c: diagonals and triangles fill loop simultaneously for a square in Vietoris–Rips -->
+  <polygon points="394,116 414,116 414,136 394,136" fill="#de8f05" fill-opacity="0.24" stroke="#5c5c5c" stroke-width="1.2"/>
+  <line x1="394" y1="116" x2="414" y2="136" stroke="#5c5c5c" stroke-width="1"/>
+  <line x1="414" y1="116" x2="394" y2="136" stroke="#5c5c5c" stroke-width="1"/>
+  <circle cx="394" cy="116" r="2.1" fill="#1b1b1b"/>
+  <circle cx="414" cy="116" r="2.1" fill="#1b1b1b"/>
+  <circle cx="414" cy="136" r="2.1" fill="#1b1b1b"/>
+  <circle cx="394" cy="136" r="2.1" fill="#1b1b1b"/>
+  <text x="404" y="159" class="sans tiny-lbl" text-anchor="middle">loop filled</text>
+
+  <!-- Filtration methods list -->
+  <rect x="244" y="176" width="194" height="122" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <text x="255" y="194" class="sans item-title">Vietoris–Rips · Alpha · DTM</text>
+  <text x="255" y="206" class="sans item-sub">point clouds &amp; delay (00, 01, 04)</text>
+  <line x1="255" y1="214" x2="427" y2="214" stroke="#ecece7" stroke-width="1"/>
+
+  <text x="255" y="230" class="sans item-title">Cubical (V/T) · dist. transform</text>
+  <text x="255" y="242" class="sans item-sub">images, periodic, 3D (00, 02, 03)</text>
+  <line x1="255" y1="250" x2="427" y2="250" stroke="#ecece7" stroke-width="1"/>
+
+  <text x="255" y="266" class="sans item-title">Sublevel · zigzag · extended</text>
+  <text x="255" y="278" class="sans item-sub">signals, videos, graphs (00, 03, 04, 06)</text>
+  <text x="255" y="291" class="sans badge-muted">Coefficients &amp; multiparameter (06)</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="450" y1="190" x2="469" y2="190" stroke="#888884" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Persistent homology / diagram -->
+  <rect x="472" y="64" width="210" height="252" rx="7" fill="#f3f3f0" stroke="#dfdfda" stroke-width="1"/>
+  <text x="484" y="84" class="sans stage-title">3. Persistence diagram</text>
+
+  <!-- Diagram plot card -->
+  <rect x="484" y="98" width="186" height="156" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <!-- Finite square: x in [524, 634] (110px), y in [120, 230] (110px), infinity line at y=108 -->
+  <!-- Diagonal satisfies x + y = 754 -->
+  <line x1="524" y1="175" x2="634" y2="175" stroke="#efefeb" stroke-width="1"/>
+  <line x1="579" y1="120" x2="579" y2="230" stroke="#efefeb" stroke-width="1"/>
+  <line x1="524" y1="230" x2="634" y2="120" stroke="#bdbdb8" stroke-width="1.1"/>
+  <!-- Infinity dashed line -->
+  <line x1="524" y1="108" x2="634" y2="108" stroke="#c5c5c0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="519" y="111" class="sans axis-lbl" text-anchor="end">∞</text>
+  <!-- Axes -->
+  <polyline points="524,104 524,230 638,230" fill="none" stroke="#8a8a85" stroke-width="1.2"/>
+  <text x="579" y="246" class="sans axis-lbl" text-anchor="middle">birth</text>
+  <text x="504" y="175" class="sans axis-lbl" text-anchor="middle" transform="rotate(-90 504 175)">death</text>
+
+  <!-- Lifetime vertical segment for prominent H1 at x=558, y=140 -> diag y = 754 - 558 = 196 -->
+  <line x1="558" y1="140" x2="558" y2="196" stroke="#de8f05" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+  <text x="551" y="168" class="sans lifetime-lbl" text-anchor="middle" transform="rotate(-90 551 168)">lifetime</text>
+
+  <!-- H0 markers (blue discs, born at 0) -->
+  <circle cx="524" cy="108" r="4" fill="#0173b2" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="524" cy="196" r="3.6" fill="#0173b2" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="524" cy="210" r="3.6" fill="#0173b2" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="524" cy="221" r="3.6" fill="#0173b2" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- H1 markers (orange triangles, strictly above diagonal x + y < 754) -->
+  <polygon points="558,134.5 563,143 553,143" fill="#de8f05" stroke="#ffffff" stroke-width="1.1"/>
+  <polygon points="588,152 592.4,159.5 583.6,159.5" fill="#de8f05" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="614,127 618.4,134.5 609.6,134.5" fill="#de8f05" stroke="#ffffff" stroke-width="1"/>
+
+  <!-- Summary box below diagram -->
+  <rect x="484" y="262" width="186" height="36" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <text x="577" y="277" class="sans item-note" text-anchor="middle">Barcodes &amp; representative cycles</text>
+  <text x="577" y="290" class="sans badge-muted" text-anchor="middle">H0, H1 (00–08) · H2 (00, 01, 03, 06)</text>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="682" y1="190" x2="701" y2="190" stroke="#888884" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Analysis & learning -->
+  <rect x="704" y="64" width="256" height="252" rx="7" fill="#f3f3f0" stroke="#dfdfda" stroke-width="1"/>
+  <text x="716" y="84" class="sans stage-title">4. Analysis &amp; learning</text>
+
+  <!-- 4a: Distances & statistics -->
+  <rect x="716" y="98" width="232" height="60" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <rect x="724" y="112" width="32" height="32" rx="4" fill="#f7f7f4" stroke="#eaeae5" stroke-width="0.8"/>
+  <!-- Diagonal satisfies x + y = 868 -->
+  <line x1="728" y1="140" x2="752" y2="116" stroke="#c5c5c0" stroke-width="1"/>
+  <!-- Matched pair strictly above diagonal: (731,129) <-> (735,124) -->
+  <line x1="731" y1="129" x2="735" y2="124" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="731" cy="129" r="2.2" fill="#0173b2"/>
+  <circle cx="735" cy="124" r="2.2" fill="#ffffff" stroke="#0173b2" stroke-width="1.3"/>
+  <!-- Unmatched H1 strictly above diagonal: (744,119) projected to diagonal (746.5, 121.5) -->
+  <line x1="744" y1="119" x2="746.5" y2="121.5" stroke="#444444" stroke-width="0.9"/>
+  <polygon points="744,116.8 746.3,120.7 741.7,120.7" fill="#de8f05"/>
+  <text x="765" y="116" class="sans item-title">Distances &amp; statistics</text>
+  <text x="940" y="116" class="sans badge" text-anchor="end">05 · p.4</text>
+  <text x="765" y="131" class="sans item-sub">Bottleneck, Wasserstein, stability,</text>
+  <text x="765" y="144" class="sans item-sub">landscapes &amp; permutation tests</text>
+
+  <!-- 4b: Vectorisation & ML -->
+  <rect x="716" y="168" width="232" height="60" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <rect x="724" y="182" width="32" height="32" rx="4" fill="#f7f7f4" stroke="#eaeae5" stroke-width="0.8"/>
+  <rect x="730" y="188" width="6.6" height="6.6" fill="#fde3b3"/>
+  <rect x="736.6" y="188" width="6.6" height="6.6" fill="#f4b545"/>
+  <rect x="743.2" y="188" width="6.6" height="6.6" fill="#de8f05"/>
+  <rect x="730" y="194.6" width="6.6" height="6.6" fill="#d9eaf5"/>
+  <rect x="736.6" y="194.6" width="6.6" height="6.6" fill="#82bce0"/>
+  <rect x="743.2" y="194.6" width="6.6" height="6.6" fill="#f6c773"/>
+  <rect x="730" y="201.2" width="6.6" height="6.6" fill="#0173b2"/>
+  <rect x="736.6" y="201.2" width="6.6" height="6.6" fill="#a8d1ea"/>
+  <rect x="743.2" y="201.2" width="6.6" height="6.6" fill="#f0f4f7"/>
+  <text x="765" y="186" class="sans item-title">Vectorisation &amp; ML</text>
+  <text x="940" y="186" class="sans badge-muted" text-anchor="end">01, 02, 04, 07</text>
+  <text x="765" y="201" class="sans item-sub">Persistence images, Mapper,</text>
+  <text x="765" y="214" class="sans item-sub">ToMATo, classification &amp; regression</text>
+
+  <!-- 4c: Optimisation -->
+  <rect x="716" y="238" width="232" height="60" rx="5" fill="#ffffff" stroke="#e1e1dc" stroke-width="1"/>
+  <rect x="724" y="252" width="32" height="32" rx="4" fill="#f7f7f4" stroke="#eaeae5" stroke-width="0.8"/>
+  <!-- Diagonal satisfies x + y = 1008 -->
+  <line x1="728" y1="280" x2="752" y2="256" stroke="#c5c5c0" stroke-width="1"/>
+  <!-- Orange triangle strictly above diagonal, pulled further away by gradient arrow -->
+  <polygon points="737.5,260 741,266 734,266" fill="#de8f05"/>
+  <line x1="737.5" y1="260" x2="732" y2="255" stroke="#0b5f93" stroke-width="1.3" marker-end="url(#grad-arrow)"/>
+  <text x="765" y="256" class="sans item-title">Optimisation</text>
+  <text x="940" y="256" class="sans badge" text-anchor="end">08 · p.5</text>
+  <text x="765" y="271" class="sans item-sub">Differentiable birth / death losses</text>
+  <text x="765" y="284" class="sans item-sub">PyTorch: images, MDS, graphs</text>
+
+  <!-- Footer legend -->
+  <line x1="20" y1="331" x2="960" y2="331" stroke="#e2e2dd" stroke-width="1"/>
+  <circle cx="28" cy="350" r="4" fill="#0173b2"/>
+  <text x="37" y="353.5" class="sans legend-lbl">H0 (components / dark regions)</text>
+  <polygon points="216,345.5 220.5,353.5 211.5,353.5" fill="#de8f05"/>
+  <text x="226" y="353.5" class="sans legend-lbl">H1 (loops / holes)</text>
+  <text x="960" y="353.5" class="sans legend-lbl" text-anchor="end">Browser pages (p.1–p.5) compute H0 &amp; H1 (mod 2) locally; numbers 00–08 refer to the notebooks.</text>
+</svg>
